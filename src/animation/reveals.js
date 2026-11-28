@@ -15,7 +15,7 @@ export function setupReveals(root) {
 
   mm.add(MQ.motion, () => {
     const delayOf = (el) => Number(el.dataset.delay || 0);
-    const trigger = (el, start = "top 88%") => ({ trigger: el, start, once: true });
+    const trigger = (el, start = "top 88%") => ({ trigger: el, start, toggleActions: "play none none none" });
 
     root.querySelectorAll("[data-split]").forEach((el) => {
       SplitText.create(el, {

@@ -55,7 +55,7 @@ const TONES = {
 
 export function DevelopScene() {
   const ref = useScene((el) => {
-    const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: "top 80%", once: true } });
+    const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: "top 80%", toggleActions: "play none none none" } });
     el.querySelectorAll("[data-code-line]").forEach((line) => {
       const chars = Math.max(line.textContent.length, 1);
       // Stepped clip reveal reads as typing, one character per step.
@@ -101,7 +101,7 @@ const SWATCHES = ["bg-background", "bg-primary-text", "bg-accent-primary", "bg-s
 export function DesignScene() {
   const ref = useScene((el) => {
     gsap
-      .timeline({ scrollTrigger: { trigger: el, start: "top 85%", once: true } })
+      .timeline({ scrollTrigger: { trigger: el, start: "top 85%", toggleActions: "play none none none" } })
       .from(el.querySelector("[data-specimen]"), { yPercent: 40, autoAlpha: 0, duration: 1, ease: EASE.out })
       .from(el.querySelectorAll("[data-swatch]"), { scale: 0, duration: 0.6, ease: "back.out(2)", stagger: 0.08 }, "-=0.6");
   });
@@ -182,7 +182,7 @@ export function AnimateScene() {
     gsap.fromTo(
       path,
       { strokeDasharray: length, strokeDashoffset: length },
-      { strokeDashoffset: 0, duration: 1.4, ease: EASE.inOut, scrollTrigger: { trigger: el, start: "top 85%", once: true } },
+      { strokeDashoffset: 0, duration: 1.4, ease: EASE.inOut, scrollTrigger: { trigger: el, start: "top 85%", toggleActions: "play none none none" } },
     );
     // Linear x + expo.out y traces exactly the drawn curve.
     const dot = el.querySelector("[data-dot]");
@@ -220,7 +220,7 @@ export function ShipScene() {
       duration: 0.7,
       ease: EASE.out,
       stagger: 0.12,
-      scrollTrigger: { trigger: el, start: "top 85%", once: true },
+      scrollTrigger: { trigger: el, start: "top 85%", toggleActions: "play none none none" },
     });
   });
 

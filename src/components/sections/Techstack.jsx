@@ -42,7 +42,7 @@ export default function Techstack() {
         // Each card rises on its own trigger, then its contents settle in.
         root.current.querySelectorAll("[data-card]").forEach((card, i) => {
           gsap
-            .timeline({ scrollTrigger: { trigger: card, start: "top 90%", once: true } })
+            .timeline({ scrollTrigger: { trigger: card, start: "top 90%", toggleActions: "play none none none" } })
             .from(card, {
               y: 48,
               autoAlpha: 0,
