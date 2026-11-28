@@ -1,0 +1,143 @@
+@import url("https://fonts.googleapis.com/css2?family=Anton&family=Geist+Mono:wght@400;500&display=swap");
+@import url("https://api.fontshare.com/v2/css?f[]=switzer@300,400,500,600&display=swap");
+
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Anton", "Impact", sans-serif;
+  --font-sans: "Switzer", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+
+  --color-background: #050505;
+  --color-surface: #0b0b0b;
+  --color-surface-elevated: #111111;
+
+  --color-primary-text: #ffffff;
+  --color-secondary-text: #a1a1aa;
+
+  --color-accent-primary: #8b5cf6;
+  --color-accent-hover: #a78bfa;
+
+  --color-soft-glow: rgba(139, 92, 246, 0.15);
+  --color-borders: rgba(255, 255, 255, 0.08);
+}
+
+/*
+ * Light palette, scoped: the LightZone panel (Techstack onwards) and the header while
+ * that panel sits under it. Utilities read the variables, so they flip with the scope.
+ */
+.theme-light,
+html.header-light [data-site-header] {
+  --color-background: #e4e4e2;
+  --color-surface: #d8d8d5;
+  --color-surface-elevated: #cfcfcb;
+
+  --color-primary-text: #111111;
+  --color-secondary-text: #5a5a57;
+
+  --color-accent-primary: #ff4d1a;
+  /* On a light background hover darkens; this shade also keeps small accent text readable (~4.8:1). */
+  --color-accent-hover: #b83008;
+
+  --color-soft-glow: rgba(255, 77, 26, 0.15);
+  --color-borders: rgba(17, 17, 17, 0.1);
+
+  color-scheme: light;
+}
+
+/*
+ * Dark island inside any zone (the menu pill, the Develop card): swaps only the
+ * neutrals, so it keeps the accent of the zone around it.
+ */
+.theme-dark {
+  --color-background: #050505;
+  --color-surface: #141414;
+  --color-surface-elevated: #1b1b1b;
+
+  --color-primary-text: #ffffff;
+  --color-secondary-text: #a1a1aa;
+
+  --color-borders: rgba(255, 255, 255, 0.08);
+
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-background);
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-background);
+    color: var(--color-primary-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--color-accent-primary);
+    color: var(--color-primary-text);
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--color-accent-hover);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+}
+
+/*
+ * The content sheet that follows the Hero. Opaque: the DarkVeil shader
+ * belongs to the Hero only and must not show through the following sections.
+ */
+.sheet {
+  background-color: var(--color-background);
+}
+
+@keyframes caret {
+  50% { opacity: 0; }
+}
+
+@keyframes scroll-cue {
+  0%, 15% { transform: translateY(-140%); }
+  50% { transform: translateY(0); }
+  85%, 100% { transform: translateY(140%); }
+}
+
+.scroll-cue {
+  animation: scroll-cue 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
