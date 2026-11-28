@@ -42,8 +42,8 @@ export const projects = [
     role: { en: "Software Developer", es: "Desarrollador de software" },
     tags: ["Next.js", "Tailwind CSS"],
     description: {
-      en: "A brand-first site for a creative label, with editorial layouts, a soft visual identity and a frictionless mobile experience.",
-      es: "Un sitio centrado en la marca para un sello creativo, con layouts editoriales, una identidad visual suave y una experiencia móvil sin fricción.",
+      en: "An online women's clothing catalog for an apparel store, designed to browse garments and collections with ease.",
+      es: "Un catálogo online de ropa femenina para una tienda de indumentaria, pensado para explorar prendas y colecciones con facilidad.",
     },
     href: null,
     image: `${BASE}projects/bycocomelon.webp`,
@@ -55,8 +55,8 @@ export const projects = [
     role: { en: "Software Developer", es: "Desarrollador de software" },
     tags: ["Node.js", "MySQL", "React"],
     description: {
-      en: "A fullstack application with its own API and database, designed to keep complex data simple to manage.",
-      es: "Una aplicación fullstack con su propia API y base de datos, pensada para que los datos complejos sean simples de gestionar.",
+      en: "An AI-powered copilot designed to assist with diverse everyday tasks and streamline workflows.",
+      es: "Un copiloto con inteligencia artificial diseñado para asistir en diversas tareas cotidianas y agilizar flujos de trabajo.",
     },
     href: null,
     image: `${BASE}projects/gimpy.webp`,
