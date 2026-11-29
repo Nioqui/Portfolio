@@ -66,6 +66,13 @@ html.header-light [data-site-header] {
   html {
     background-color: var(--color-background);
     color-scheme: dark;
+    /*
+     * Declared on html so this value (not body's) propagates to the viewport.
+     * Body then clips its own overflow, which stops sideways panning on
+     * Android Chrome and in-app WebViews (e.g. Discord).
+     */
+    overflow-x: clip;
+    overscroll-behavior-x: none;
   }
 
   body {
